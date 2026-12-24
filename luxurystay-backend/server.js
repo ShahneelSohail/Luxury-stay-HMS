@@ -5,10 +5,18 @@ const morgan = require('morgan');
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 
 const connectDB = require('./config/db');
+const mongoose = require('mongoose');
+const { resetDemo } = require('./utils/seedData');
 const errorHandler = require('./middleware/errorHandler');
 const { AppError } = require('./middleware/errorHandler');
 
 const app = express();
+
+if (process.env.DEMO_MODE === 'true') {
+  mongoose.connection.once('connected', () =>
+    resetDemo().catch((err) => console.error(`[Demo] Reset failed: ${err.message}`))
+  );
+}
 
 // Connect to MongoDB
 connectDB();
