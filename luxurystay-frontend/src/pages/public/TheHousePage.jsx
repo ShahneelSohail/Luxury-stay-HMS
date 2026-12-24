@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import PublicShell from '../../layouts/PublicShell';
 import Photo from '../../components/Photo';
+import { PHOTOS } from '../../lib/photos';
 import Ornament from '../../components/Ornament';
 import Icon from '../../components/Icon';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
@@ -146,7 +147,7 @@ export default function LandingPage() {
               <div style={{ position: 'relative', height: '100%' }}>
 
                 <Photo
-                  tone="deep" ratio="4/5" mood="topright"
+                  tone="deep" ratio="4/5" mood="topright" src={PHOTOS.Penthouse}
                   label="The Penthouse · 402" sub="from €2,400 / night"
                   style={{ height: '100%', width: '100%' }}
                 />
@@ -202,7 +203,7 @@ export default function LandingPage() {
                   boxShadow: '0 20px 40px -16px rgba(26,24,20,0.5)',
                   transform: 'rotate(-3deg)',
                 }}>
-                  <Photo tone="sand" ratio="3/4" mood="bottom" style={{ width: '100%', height: '100%' }} />
+                  <Photo tone="sand" ratio="3/4" mood="bottom" src={PHOTOS.courtyard} style={{ width: '100%', height: '100%' }} />
                   <div style={{
                     position: 'absolute', bottom: -28, left: 0, right: 0,
                     textAlign: 'center', fontFamily: 'var(--serif)', fontStyle: 'italic',
@@ -244,10 +245,10 @@ export default function LandingPage() {
       }}>
         {/* photo mosaic */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, position: 'relative' }}>
-          <Photo tone="sand" ratio="3/4" mood="topleft" />
+          <Photo tone="sand" ratio="3/4" mood="topleft" src={PHOTOS.lobby} />
           <div style={{ display: 'grid', gap: 14, marginTop: 48 }}>
-            <Photo tone="ivory" ratio="1/1" mood="side" />
-            <Photo tone="warm"  ratio="1/1" mood="bottom" />
+            <Photo tone="ivory" ratio="1/1" mood="side" src={PHOTOS.garden} />
+            <Photo tone="warm"  ratio="1/1" mood="bottom" src={PHOTOS.pool} />
           </div>
           {!isMobile && (
             <div aria-hidden style={{
@@ -312,7 +313,7 @@ export default function LandingPage() {
         }}>
           {SUITE_PREVIEW.map((s, i) => (
             <div key={s.name} onClick={() => navigate('/book')} style={{ cursor: 'pointer' }}>
-              <Photo tone={s.tone} ratio={isMobile ? '3/2' : i === 0 ? '4/5' : '1/1'} num={s.n} mood={s.mood} />
+              <Photo tone={s.tone} ratio={isMobile ? '3/2' : i === 0 ? '4/5' : '1/1'} num={s.n} mood={s.mood} src={PHOTOS[s.name]} />
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 18, paddingBottom: 4, flexWrap: 'wrap', gap: 8 }}>
                 <h3 className="didone" style={{ fontSize: isMobile ? 28 : 32, margin: 0 }}>{s.name}</h3>
                 <div style={{ textAlign: 'right' }}>
@@ -344,11 +345,11 @@ export default function LandingPage() {
 
         <div style={{ position: 'relative', maxWidth: 1440, margin: '0 auto', display: 'grid', gridTemplateColumns: isTablet ? '1fr' : '1fr 1fr', gap: isTablet ? 56 : 96 }}>
           {[
-            { tone: 'night', title: 'Le Jardin',  sub: 'Two-star · beneath the olive', n: '★★', body: 'Chef Adèle Marchand draws from a kitchen garden tended by hand. Twelve covers an evening.',             mood: 'topright' },
-            { tone: 'sea',   title: 'La Mer',     sub: 'Spa · carved from sea-stone',  n: 'I',  body: 'Eight treatment rooms below the cliff. Salt-water hammam, sound bath, Provençal botanicals.', mood: 'side'     },
+            { tone: 'night', photo: PHOTOS.restaurant, title: 'Le Jardin',  sub: 'Two-star · beneath the olive', n: '★★', body: 'Chef Adèle Marchand draws from a kitchen garden tended by hand. Twelve covers an evening.',             mood: 'topright' },
+            { tone: 'sea',   photo: PHOTOS.spa,        title: 'La Mer',     sub: 'Spa · carved from sea-stone',  n: 'I',  body: 'Eight treatment rooms below the cliff. Salt-water hammam, sound bath, Provençal botanicals.', mood: 'side'     },
           ].map((s, i) => (
             <div key={i}>
-              <Photo tone={s.tone} ratio="4/3" mood={s.mood} />
+              <Photo tone={s.tone} ratio="4/3" mood={s.mood} src={s.photo} />
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 28 }}>
                 <div style={{ fontFamily: 'var(--sc)', fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--brass-soft)', fontWeight: 600 }}>{s.sub}</div>
                 <span className="didone" style={{ fontSize: 34, color: 'var(--brass-soft)' }}>{s.n}</span>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PublicShell from '../../layouts/PublicShell';
 import Photo from '../../components/Photo';
+import { PHOTOS } from '../../lib/photos';
 import Icon from '../../components/Icon';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 
@@ -129,7 +130,7 @@ export default function SuitesPage() {
                 order: isTablet ? 0 : (imageLeft ? 0 : 1),
                 position: 'relative',
               }}>
-                <Photo tone={s.tone} ratio={isTablet ? '16/9' : '4/5'} num={`0${i + 1}`} mood={s.mood} />
+                <Photo tone={s.tone} ratio={isTablet ? '16/9' : '4/5'} num={`0${i + 1}`} mood={s.mood} src={PHOTOS[s.name]} />
                 {/* floating sqm badge — repositioned on mobile so it doesn't overflow */}
                 <div style={{
                   position: 'absolute',

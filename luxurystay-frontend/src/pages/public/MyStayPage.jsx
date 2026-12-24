@@ -7,6 +7,7 @@ import { useToast } from '../../context/ToastContext';
 import api from '../../lib/api';
 import Icon from '../../components/Icon';
 import Photo from '../../components/Photo';
+import { PHOTOS } from '../../lib/photos';
 import PublicShell from '../../layouts/PublicShell';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 
@@ -971,6 +972,7 @@ export default function GuestPortalPage() {
               <div style={{ border: '1px solid var(--hairline)', overflow: 'hidden', background: 'var(--paper)' }}>
                 <Photo
                   tone={suiteTone}
+                  src={PHOTOS[suiteLabel]}
                   ratio="16/10"
                   num={displayStay.room?.number ? String(displayStay.room.number) : undefined}
                   label={suiteLabel}

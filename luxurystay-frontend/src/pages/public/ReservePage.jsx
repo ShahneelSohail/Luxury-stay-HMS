@@ -10,6 +10,7 @@ import api from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
+import { PHOTOS } from '../../lib/photos';
 
 // Suite name / slug → Photo tone
 const NAME_TONES = {
@@ -131,6 +132,7 @@ function FolioRail({ suite, nights, subtotal, tax, total, cancelBy, onContinue, 
         {suite && (
           <Photo
             tone={suite.tone || 'warm'}
+            src={PHOTOS[suite.name]}
             ratio="16/10"
             label={suite.name}
             sub="Your selection"
@@ -372,7 +374,7 @@ function StepSuite({ dates, selectedSuite, onSelect, isMobile }) {
             }}
           >
             {/* Photo thumbnail */}
-            <Photo tone={s.tone} ratio="4/3" num={s.num} />
+            <Photo tone={s.tone} ratio="4/3" num={s.num} src={PHOTOS[s.name]} />
 
             {/* Details */}
             <div style={{ padding: isMobile ? 16 : '28px 28px 28px 32px' }}>

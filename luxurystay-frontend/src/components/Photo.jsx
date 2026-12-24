@@ -1,5 +1,4 @@
-// Editorial photo placeholder — multi-stop painterly gradient with film grain + vignette.
-// Used across all public pages wherever a real image would appear.
+// Editorial photo frame. The painterly gradient shows while `src` loads, or when there is none.
 
 const PALETTES = {
   warm:   { base: '#C9AE82', deep: '#5A4528', light: '#F0E2C8', shadow: '#3E2E18' },
@@ -23,6 +22,7 @@ const LIGHTS = {
 
 export default function Photo({
   tone = 'warm',
+  src,
   ratio = '4/5',
   label,
   sub,
@@ -44,6 +44,10 @@ export default function Photo({
   return (
     <div style={{ aspectRatio: ratio, position: 'relative', overflow: 'hidden', background: bg, ...style }}>
 
+      {src && (
+        <img src={src} alt={label || ''} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+      )}
+
       {/* vignette */}
       <div style={{
         position: 'absolute', inset: 0,
@@ -52,11 +56,11 @@ export default function Photo({
       }} />
 
       {/* film grain */}
-      <div style={{
+      {!src && <div style={{
         position: 'absolute', inset: 0,
         opacity: 0.35, mixBlendMode: 'overlay', pointerEvents: 'none',
         backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.92  0 0 0 0 0.85  0 0 0 1.6 -0.5'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>")`,
-      }} />
+      }} />}
 
       {/* directional light shaft */}
       <div style={{
@@ -82,6 +86,10 @@ export default function Photo({
         }}>
           {num}
         </div>
+      )}
+
+      {src && label && (
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(transparent 55%, rgba(0,0,0,0.65))' }} />
       )}
 
       {/* bottom caption */}
